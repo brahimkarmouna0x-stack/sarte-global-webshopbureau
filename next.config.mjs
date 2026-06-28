@@ -18,9 +18,9 @@ const nextConfig = {
     // Explicitly list all quality values used across components so Next.js
     // doesn't emit unconfigured-qualities warnings for component-level overrides.
     qualities: [60, 70, 75, 78],
-    // Reduced from 30 days to 1 day so that image replacements
-    // (like the logo) propagate faster after a rebuild / cache clear.
-    minimumCacheTTL: 60 * 60 * 24, // 1 day
+    // Extended to 1 year to maximize Vercel Edge caching and minimize image re-optimization costs.
+    // Dynamic/frequently updated images should use query parameter cache busting (e.g., ?v=1).
+    minimumCacheTTL: 60 * 60 * 24 * 365, // 1 year
     // Allow local images served with a cache-busting query string (e.g. the
     // logo's ?v= param). Next 16 blocks query strings on local images unless
     // they are explicitly permitted here. Omitting `search` allows any query.

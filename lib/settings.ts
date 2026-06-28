@@ -13,8 +13,11 @@ import { normalizeWhatsAppNumber } from "./whatsapp";
 /** Supabase table holding the single site-settings row. */
 const SETTINGS_TABLE = "global_settings";
 
-/** Cache window for the settings record; refreshed on-demand via revalidateTag("settings"). */
-const REVALIDATE_SECONDS = 3600;
+/**
+ * Cache settings indefinitely (on-demand only). Refreshed on-demand via
+ * `POST /api/revalidate-settings` calling `revalidateTag("settings")`.
+ */
+const REVALIDATE_SECONDS: false | number = false;
 
 /**
  * Default social profiles, shown whenever the database has no social links
