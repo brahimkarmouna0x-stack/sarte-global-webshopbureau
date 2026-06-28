@@ -234,6 +234,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="nl" className={`${playfair.variable} ${dmSans.variable}`}>
       <head>
+        <meta name="google-site-verification" content="JOqdOlOKprbcl98Ltxz9vUvhweSUC6rgCbwYqGcnL8k" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
